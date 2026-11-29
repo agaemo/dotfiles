@@ -36,7 +36,7 @@ tools:
 |---|---|---|
 | **A（軽量）** | リファクタリング・バグ修正・テスト追加 | `verify` → `code-reviewer` |
 | **B（標準）** | 既存機能への追加・改善（セキュリティ/DBスキーマ変更なし） | `verify` → `qa` → `code-reviewer` |
-| **C（フル）** | 新規プロジェクト・新規機能・認証/決済・DBスキーマ変更・横断的変更 | `verify` → `security-reviewer` → `qa` → `code-reviewer` → `adversarial-reviewer`（暗号・OS 権限・配布が関わるときのみ。判定は build フローが行う） |
+| **C（フル）** | 新規プロジェクト・新規機能・認証/決済・DBスキーマ変更・横断的変更 | `verify` → `security-reviewer` → `qa` → `code-reviewer` → `adversarial-reviewer`（暗号・認証の自前設計、OS 権限、配布が関わるときのみ。判定は build フローが行う） |
 
 ## アーキテクチャ選定（新規プロジェクト・新規モジュール時のみ）
 
