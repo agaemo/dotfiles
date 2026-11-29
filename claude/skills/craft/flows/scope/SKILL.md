@@ -162,13 +162,13 @@ ELSE:
 ```
 # 選定カテゴリ.委譲先フロー は、ステップ3の対応表「委譲先フロー」列の値（例: new-static）を指す
 
-# 進め方の選択（new-project で、画面UIがない場合のみ）
-IF 委譲先フロー == new-project かつ 画面UIがない:
+# 進め方の選択（new-project で）
+IF 委譲先フロー == new-project:
   # 下の選択肢の文面（やること・省くこと・向く案件・費用の目安）は、要約・言い換えをせず、そのまま提示する。
   # ステップ2のヒアリングと同じメッセージで提示する場合も、同じ。
   ASK USER: 進め方を選んでください。
     1. 軽量（トークン・時間の目安: 標準の約1/8）
-       - やること: 業務ルールの確認（5問前後を1回）→ 層構造（入口・業務ロジック・データ）で実装 → ルールのテスト化
+       - やること: 業務ルールの確認（5問前後を1回）→ 層構造（入口・業務ロジック・データ）で実装 → ルールのテスト化（画面UIがある場合は、デザインの確認と、技術選定の承認が加わり、費用の目安は、その分だけ増えます）
        - 省くこと: 要件定義書・ストーリー・計画・レビュー（セキュリティ・QA・コード）
        - 向く案件: PoC・サンプル・小さな社内システム
     2. 標準（目安: 軽量の約8倍）
@@ -180,12 +180,7 @@ IF 委譲先フロー == new-project かつ 画面UIがない:
       「PoC です」「小さいです」だけでは選択とみなさず、必ずこの質問をして、1か2の回答を受ける。
   WAIT_FOR: ユーザーの回答
   IF 1:
-    READ {SKILL_DIR}/flows/light/SKILL.md
-    IF READ FAILED:
-      REPORT: "フローファイルが見つかりません: {SKILL_DIR}/flows/light/SKILL.md。SKILL_DIR の導出を確認してください。"
-      STOP
-    FOLLOW: そこに記述された手順を実行する。SUMMARY を前提として渡す。
-    STOP
+    SET 進め方 = 軽量（画面UIがある場合は、下のデザインの確認を先に行ってから、軽量の手順に進む）
 
 # 画面UIを持つ新規構築では、環境構築より先にデザインを固める（デザイン → ユーザー確認 → 環境構築の順）
 IF 委譲先フロー が new-static / new-project / new-app のいずれか
@@ -200,6 +195,15 @@ IF 委譲先フロー が new-static / new-project / new-app のいずれか
     INVOKE: Skill ツールで design-coach を起動する。引数には、ステップ1の「依頼の要約」とステップ2のヒアリング結果（再質問させない）を渡す
     WAIT_FOR: design-coach の仕様化の完了と、ユーザーの確認（.craft/docs/design-brief.md と design-system.md が作成されたこと）
     # 以降の委譲先フローの designer は、両ファイルを検出して実画面レビューから始める
+ENDIF
+
+IF 進め方 == 軽量:
+  READ {SKILL_DIR}/flows/light/SKILL.md
+  IF READ FAILED:
+    REPORT: "フローファイルが見つかりません: {SKILL_DIR}/flows/light/SKILL.md。SKILL_DIR の導出を確認してください。"
+    STOP
+  FOLLOW: そこに記述された手順を実行する。SUMMARY を前提として渡す。
+  STOP
 ENDIF
 
 READ {SKILL_DIR}/flows/<選定カテゴリ.委譲先フロー>/SKILL.md
