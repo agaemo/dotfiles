@@ -160,6 +160,9 @@ STEP 4: planner ← 基本設計を含む場合、このGATEが実質的な基�
   NOTE: 呼び出し前に「planner へ渡すべき設計判断の確認事項」を参照し、ユーザーに確認すること
         → READ {SKILL_DIR}/flows/new-project/recipes/planner-checklist.md
         IF READ FAILED: REPORT "フローファイルが見つかりません: {SKILL_DIR}/flows/new-project/recipes/planner-checklist.md" → STOP
+        READ {SKILL_DIR}/guidelines/testing.md
+        IF READ FAILED: REPORT "フローファイルが見つかりません: {SKILL_DIR}/guidelines/testing.md" → テストのトリガー表なしで進める
+        そのトリガー表（T1〜T14）のうち、この計画に該当する行を、plan.md の「テスト」に、行番号つきで書くこと（該当なしの行は書かない。例: 「T9 自己承認の禁止 → T9_自分の申請は承認できない」）
 
   設計レビュー（plan.md の「レビュートラック」が C のときのみ。実装の前に、文書だけで、要件の漏れと設計上の脅威を検出する）:
     READ {SKILL_DIR}/agents/design-review.md
@@ -167,7 +170,7 @@ STEP 4: planner ← 基本設計を含む場合、このGATEが実質的な基�
     READ {SKILL_DIR}/agents/review-common.md
     IF READ FAILED: REPORT "フローファイルが見つかりません: {SKILL_DIR}/agents/review-common.md" → 設計レビューを省略して、次へ進む
     RUN: Agent ツール（サブエージェント、general-purpose）で起動する。依頼文には、design-review.md の内容、review-common.md の内容、
-         読む対象（.craft/docs/requirements.md・stories.md・plan.md のみ）を渡す。model は sonnet、effort は high
+         読む対象（.craft/docs/requirements.md・stories.md・plan.md と、{SKILL_DIR}/guidelines/testing.md の絶対パス）を渡す。model は sonnet、effort は high
     IF 指摘（高・中）がある:
       安全側の推奨で直せるもの（例: 自己承認の禁止、認可の追加）は、planner で plan.md に反映する（反映後に、下記のプレビューを生成する）
       要件・依頼文に反する、またはユーザーの判断が要るものは、下記 GATE の計画の提示に、指摘と推奨を添える
