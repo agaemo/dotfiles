@@ -161,6 +161,19 @@ STEP 4: planner ← 基本設計を含む場合、このGATEが実質的な基�
         → READ {SKILL_DIR}/flows/new-project/recipes/planner-checklist.md
         IF READ FAILED: REPORT "フローファイルが見つかりません: {SKILL_DIR}/flows/new-project/recipes/planner-checklist.md" → STOP
 
+  設計レビュー（plan.md の「レビュートラック」が C のときのみ。実装の前に、文書だけで、要件の漏れと設計上の脅威を検出する）:
+    READ {SKILL_DIR}/agents/design-review.md
+    IF READ FAILED: REPORT "フローファイルが見つかりません: {SKILL_DIR}/agents/design-review.md" → 設計レビューを省略して、次へ進む
+    READ {SKILL_DIR}/agents/review-common.md
+    IF READ FAILED: REPORT "フローファイルが見つかりません: {SKILL_DIR}/agents/review-common.md" → 設計レビューを省略して、次へ進む
+    RUN: Agent ツール（サブエージェント、general-purpose）で起動する。依頼文には、design-review.md の内容、review-common.md の内容、
+         読む対象（.craft/docs/requirements.md・stories.md・plan.md のみ）を渡す。model は sonnet、effort は high
+    IF 指摘（高・中）がある:
+      安全側の推奨で直せるもの（例: 自己承認の禁止、認可の追加）は、planner で plan.md に反映する（反映後に、下記のプレビューを生成する）
+      要件・依頼文に反する、またはユーザーの判断が要るものは、下記 GATE の計画の提示に、指摘と推奨を添える
+    ELSE: 次へ進む
+    NOTE: GATE で提示する計画には、設計レビューの結果（実施した旨と、反映した内容）を1〜2行で添える
+
   プレビュー生成（共通ルール参照）:
     python3 -I {SKILL_DIR}/flows/new-project/scripts/md2html.py .craft/review/gates/05-plan.html 実装計画 .craft/docs/plan.md
     （plan.md の章立てを、そのまま共通の見た目で出す。これを固定の土台にする）。
