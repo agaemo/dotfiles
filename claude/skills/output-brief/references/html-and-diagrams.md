@@ -200,8 +200,9 @@ IF 画像が読み込めない場合は表示をスキップし、テキスト�
 | 比較グリッド | `.viz-compare` / `.viz-compare-card` | 複数案の並列比較。各カードに `.viz-compare-tradeoff` を必ず書く。推奨案は `.pick` |
 | タブ（CSSのみ） | `.viz-tabs` | 設定例・結果・注意点などの切り替え（最大4つ。`input` と `section.viz-tabs-panel` を同順で並べる） |
 | 目次 / TL;DR | `.viz-toc` / `.viz-tldr` | 長文の冒頭。結論を先に示しページ内リンクを置く。折りたたみは既存の `<details>` |
+| 画像・図の拡大表示 | `figure.viz-zoomable` / `.viz-gallery` | 本文に `<img>` や `.viz-diagram` を置くとき**必ず付ける**。クリックでライトボックス拡大（Esc・背景クリックで閉じる、同一 `.viz-gallery` 内は矢印キー・スワイプで前後移動）。CSS（25番の節）と末尾の `<script>` を一緒にコピーする。`alt` と `figcaption` は必須 |
 
-具体的なマークアップは `$SKILL_DIR/assets/component-library.html` を `Read` して参照する（全24種のコード例が1ページにまとまっている。9〜19番は図解、20〜23番は注釈付きdiff・比較グリッド・タブ・目次/TL;DR、24番は editor 部品。詳細な対応表は上記参照）。CSS変数（--accent, --good/--warn/--crit 等）を通じて選択済みのカラーテーマに自動追従するため、コピーする際に色の指定は不要。無理に全種類を使う必要はなく、内容に合うものだけを選ぶ。
+具体的なマークアップは `$SKILL_DIR/assets/component-library.html` を `Read` して参照する（全25種のコード例が1ページにまとまっている。9〜19番は図解、20〜23番は注釈付きdiff・比較グリッド・タブ・目次/TL;DR、24番は editor 部品、25番は画像・図の拡大表示。詳細な対応表は上記参照）。CSS変数（--accent, --good/--warn/--crit 等）を通じて選択済みのカラーテーマに自動追従するため、コピーする際に色の指定は不要。無理に全種類を使う必要はなく、内容に合うものだけを選ぶ。
 
 **viz-diagram（複数ノードのインラインSVG手描き図）の検証**
 
