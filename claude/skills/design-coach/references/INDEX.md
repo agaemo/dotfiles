@@ -51,6 +51,7 @@
 | `process/evaluation.md` | ヒューリスティック評価、ユーザビリティテスト | ◎ |
 | `process/handoff-template.md` | 批評の結果を craft に渡す改善指示書の形式 | ○ |
 | `process/measure.md` | 画面の実測（フォント、ターゲット、コントラスト、320px）、パレットの一括実測、探索モックの全セクション確認の手順 | ○（経験則） |
+| `process/ship-checklist.md` | LP・公開画面の出荷の最低ライン、ダミーデータの規律、LP の成果判断 | △（経験則） |
 | `recipes/screens.md` | 管理画面・入力画面・ダッシュボード・LP・モバイルの組み合わせ方 | ○ |
 
 ## ビジュアル・表現（直下。コントラストとタップ領域以外は未検証）
@@ -63,7 +64,7 @@
 | `business-ui.md` | 業務系の概要（食い違いは `patterns/` が正） | △ |
 | `anti-generic.md` | AIっぽさの点検（交互配置の前提、抑制の偏りを含む） | △ |
 | `brand-system.md` | モチーフ、一貫性 | △ |
-| `motion-interaction.md` | 動き（時間は NN/g で確認済み） | ○ |
+| `motion-interaction.md` | 動き（時間は NN/g で確認済み。「失敗しにくい作り方」は経験則） | ○ |
 | `benchmarks.md` | 参考サイトの分解（コクヨの観察例） | ○ |
 | `assets-and-limits.md` | できること/できないこと、素材・ライセンス | △ |
 | `maintenance.md` | references の追記・修正・出典の扱い（更新時のみ） | - |
