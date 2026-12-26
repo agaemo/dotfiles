@@ -61,7 +61,7 @@
 | `color.md` | 配色の実践、ダーク対応 | △（基準値は `a11y/wcag.md`、構成は `visual/color-theory.md`） |
 | `spacing-layout.md` | 余白、グリッド、レスポンシブ | △ |
 | `expression.md` | LP・ブランドサイトの表現、製品UIの再現、LP の部品の判断（テーマ切替・比較表・数字） | △ |
-| `business-ui.md` | 業務系の概要（食い違いは `patterns/` が正） | △ |
+| `business-ui.md` | 業務系の概要、バッジ、モーダル・行クリック・読み込みの挙動（食い違いは `patterns/` が正） | △ |
 | `anti-generic.md` | AIっぽさの点検（交互配置の前提、抑制の偏りを含む） | △ |
 | `brand-system.md` | モチーフ、一貫性 | △ |
 | `motion-interaction.md` | 動き（時間は NN/g で確認済み。「失敗しにくい作り方」は経験則） | ○ |
