@@ -7,6 +7,7 @@
 - スクリーンショット画像 → Read で画像として確認する
 - URL / ローカル開発サーバー → `mcp__puppeteer__puppeteer_navigate` → `mcp__puppeteer__puppeteer_screenshot`。使えなければ Chrome 自動化ツール。`file://` は開けないため、`python3 -m http.server <port> --bind 127.0.0.1` で配信する（終了後に停止）
   - 実測（フォントサイズ、ターゲット、コントラスト）の手順は `references/process/measure.md`
+  - `~/.claude/skills/craft/tools/ui-check/README.md` があれば、その手順の機械検査も行う（プロジェクトへのコピーと依存の取得は、共通原則のとおり了承を得る）。なければ `measure.md` の実測だけを行う
   - Puppeteer MCP が使えない場合は、その旨を伝えてスクリーンショットの提供を依頼する
   - 撮影は可能なら幅 1440 と 390 の2サイズ
   - ヘッドレス Chrome はウィンドウ幅が約500px未満にならず、390pxで撮ると右が切れる。これを欠陥として指摘しない。狭幅の確認は幅指定の iframe で行う

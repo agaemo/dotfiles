@@ -426,6 +426,10 @@ UNTIL 未着手のステップがなくなる
 ### ステップ 3: 実画面レビュー（HAS_FRONTEND == true の場合）
 
 ```
+機械検査（STACK を問わず、開発サーバーの画面に対して行う）:
+  READ {SKILL_DIR}/tools/ui-check/README.md して従う
+  IF READ FAILED: REPORT "手順が見つかりません: {SKILL_DIR}/tools/ui-check/README.md" → 検査を省いて続ける
+
 IF STACK == "static":
   全セクション完了後、Playwright MCP が使える場合はスクリーンショットで最終確認する
 ELSE （フロントエンドあり）:
