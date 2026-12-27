@@ -19,6 +19,14 @@ SKILL_DIR = スキル起動時に提供される "Base directory for this skill:
 DATA_DIR  = `.trade-roshi`（現在のプロジェクトのカレントディレクトリ直下に作成されるユーザーデータ領域）
 ```
 
+## エージェントのモデル指定
+
+IMPORTANT: `agents/*.md` を使って Agent 起動するときは、`model` パラメータを必ず指定する
+（省略するとセッションのモデルが使われる）。
+
+- `price-fetch.md`: `haiku`
+- それ以外: `sonnet`
+
 ## 引数パターン
 
 | 呼び出し形式 | 処理 |
