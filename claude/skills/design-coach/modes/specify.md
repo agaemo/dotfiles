@@ -28,6 +28,7 @@
    - カラーはコントラスト比を数値で明記する（本文 4.5:1 以上は必須。`references/color.md` の計算式で確認し、推定値なら推定と書く）
    - スペーシング・タイプスケールは `references/spacing-layout.md` と `typography.md` の既定スケールをベースに、プロダクトに合わせて調整する。本文は 16px 以上、行高は `references/ja/typesetting.md` に従う（デジタル庁DS の基準）
    - 色は `references/visual/color-theory.md`（OKLCH）、基準値は `references/a11y/wcag.md`（テキスト 4.5:1、非テキスト 3:1）
+   - 色は、`references/visual/color-theory.md` の「目で調整する」を行う。目の判断が要る箇所は、実画面かモックで 1 属性ずつ変えた 2〜3 案を並べ、「どれが最初に目に入るか」などを利用者に聞く（経験則）。調整した内容と未確認の項目は `design-system.md` に記す
    - 色の強さ（抑制・標準・大胆）と理由を `design-system.md` に記す。グラデーションは補間の色空間まで指定する
    - 動きがあれば、各動きの時間・イージング・実装難度・`prefers-reduced-motion` の代替を表にする（`references/motion-interaction.md`）
    - ダーク/ライト両対応が必要なら両方のトークンを定義する。役割トークンの名前は共通にして、参照先の値を差し替える。**コントラストは、ライト・ダークの両方を並べた表で実測値を記す**。テーマに依らない固定の面（常に暗いヒーローなど）は、別の表で測る。ダークでは、ライトのアクセント色が暗すぎることが多いので、値を変える

@@ -2,9 +2,18 @@
 // 使い方: ページを開いて 2〜3 秒待ち、全体を貼り付けて実行する。最後の式の値が返る。
 // 出力が長いと切れるため、件数と一覧（先頭の数十件）だけを返す。
 
+// oklch() や color() は計算後の値も元の書式で返るため、canvas に塗って sRGB の値を読む
+const ctx = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+const cache = new Map();
 const parse = (c) => {
-  const m = c.match(/[\d.]+/g).map(Number);
-  return { r: m[0], g: m[1], b: m[2], a: m[3] === undefined ? 1 : m[3] };
+  if (!cache.has(c)) {
+    ctx.clearRect(0, 0, 1, 1);
+    ctx.fillStyle = c;
+    ctx.fillRect(0, 0, 1, 1);
+    const [r, g, b, a] = ctx.getImageData(0, 0, 1, 1).data;
+    cache.set(c, { r, g, b, a: a / 255 });
+  }
+  return cache.get(c);
 };
 const lum = ({ r, g, b }) => {
   const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };

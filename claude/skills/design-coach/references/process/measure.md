@@ -20,7 +20,15 @@
 HTML を作る前や、仕様ファイルのコントラスト欄を埋めるときに、色の組を一括で測る。計算は上の式。
 
 ```js
-const L=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+// 色は #rrggbb か oklch(L C H)（L は 0〜1、透明度なし）。sRGB の範囲外は丸めて測り、警告を出す
+const lin=s=>{if(s[0]==='#')return [1,3,5].map(i=>parseInt(s.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);
+  const m0=s.match(/^oklch\(\s*([\d.]+)\s+([\d.]+)\s+([\d.]+)\s*\)$/);if(!m0)throw new Error('未対応の書式: '+s);
+  const [L0,C,H]=m0.slice(1).map(Number),a=C*Math.cos(H*Math.PI/180),b=C*Math.sin(H*Math.PI/180);
+  const [l,m,q]=[L0+.3963377774*a+.2158037573*b,L0-.1055613458*a-.0638541728*b,L0-.0894841775*a-1.291485548*b].map(v=>v**3);
+  const rgb=[4.0767416621*l-3.3077115913*m+.2309699292*q,-1.2684380046*l+2.6097574011*m-.3413193965*q,-.0041960863*l-.7034186147*m+1.707614701*q];
+  if(rgb.some(v=>v<-.001||v>1.001))console.warn('sRGB の範囲外: '+s);
+  return rgb.map(v=>Math.min(1,Math.max(0,v)));};
+const L=s=>{const c=lin(s);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
 const cr=(a,b)=>((Math.max(L(a),L(b))+.05)/(Math.min(L(a),L(b))+.05)).toFixed(2);
 // [名前, 前景, 背景] を並べて出力する。実行: mise x node@lts -- node <ファイル>
 for(const [k,a,b] of [['text/bg','#2B211B','#F4ECDF']])console.log(k,cr(a,b));
@@ -28,6 +36,13 @@ for(const [k,a,b] of [['text/bg','#2B211B','#F4ECDF']])console.log(k,cr(a,b));
 
 - 文字は 4.5:1、意味を持つ線・UI の境界・フォーカスは 3:1。**装飾の線（情報を担わない）は 3:1 未満でよい**が、仕様には「装飾のみ」と書く
 - 実ページの測定（`audit.js`）と、パレット表の測定（このスクリプト）は別。仕様化では前者を後で確認する
+
+## 目視調整用の撮影
+
+色の調整（`visual/color-theory.md` の「目で調整する」）では、カラーの画面と次の2枚を並べて見る。見終わったら `filter` を戻す。
+
+- グレースケール: `document.documentElement.style.filter = 'grayscale(1)'`
+- ぼかし: `document.documentElement.style.filter = 'blur(4px)'`（値は経験則）
 
 ## 実ブラウザでの全セクション確認（探索モックの自己点検）
 
