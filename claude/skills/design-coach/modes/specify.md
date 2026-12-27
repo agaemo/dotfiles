@@ -17,7 +17,7 @@
    - `$HOME/.claude/skills/craft/agents/templates/design-brief.md`
    - `$HOME/.claude/skills/craft/agents/templates/design-system.md`
 
-3. **design-brief.md を生成**: テンプレートの節構成（1〜8、必要なら9）に沿って記入する。
+3. **design-brief.md を生成**: テンプレートの節構成（1〜8、必要なら9・10）に沿って記入する。10 の目標は、決まっていなければ craft の designer（フェーズ 2b-2）が書くので省略する。
    - 全ての項目を埋める。TODOは残さない。不明な項目は、通常は推測せずユーザーに聞く。**一任モードでは、仮説で埋めたうえで、仮説であることを「8. 懸念・調整事項」に明記する**（聞くのは、ブランド名・法的な制約など手戻りが大きいものだけ）
    - テンプレートの**節構成（見出しの並び）は変えない**。節の中の項目（コンポーネントの一覧など）は、画面の種類に合わせて置き換えてよい（例: LP では Avatar・DataTable・Pagination を、Hero・PlanTable などに置き換える）。置き換えた旨を「8.」に1行書く
    - 冒頭に `<!-- generated-by: design-coach -->` を入れる

@@ -123,7 +123,7 @@ craft テンプレートに置かれ、Claude が状況に応じて自律呼び�
 | `ideator` | — | アイデア探索・プロジェクト方向性の提案。intake の前段。 |
 | `intake` | `.craft/docs/requirements.md` | 新機能・曖昧な依頼のヒアリングと要件定義。 |
 | `refiner` | `.craft/docs/stories.md` | requirements.md をユーザーストーリーと受け入れ条件に分解。 |
-| `designer` | `.craft/docs/design-brief.md`<br>`.craft/docs/design-system.md` | UI/UX 設計・デザインブリーフ作成・Playwright MCP での実画面レビュー。 |
+| `designer` | `.craft/docs/design-brief.md`<br>`.craft/docs/design-system.md` | UI/UX 設計・デザインブリーフ作成・画面構成の比較・Playwright MCP での実画面レビュー。 |
 | `planner` | `.craft/docs/plan.md` | 実装計画の立案。requirements.md / stories.md を読んでから動く。 |
 
 ### 完了チェック（build フロー ステップ5 / 自動・順次）
