@@ -140,6 +140,8 @@ WAIT_FOR: ユーザーの承認（承認前に「ビジュアル個性」へ進�
 
 ### フェーズ 2b：デザインシステム策定
 
+業務画面の場合は、色を確定する前に `tools/color-tuner/README.md`（craft スキルディレクトリ直下）を Read して従う（利用者が希望した場合だけ使う。サーバーの起動はメインのClaudeが行う）。Read できなければ省いて進める。
+
 `.craft/docs/design-brief.md` を Read してから、`templates/design-system.md` を Read し、`.craft/docs/design-system.md` を生成する。
 
 ### フェーズ 2c：実画面レビュー

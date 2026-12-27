@@ -25,6 +25,7 @@
    - 「8. デザインプロとしての懸念・調整事項」に、このスキルで議論したトレードオフを記録する
 
 4. **design-system.md を生成**: テンプレートの節構成に沿って記入する。トークンの命名と引き渡し形式は `references/system/tokens-handoff.md` に従う。
+   - 業務画面で、`$HOME/.claude/skills/craft/tools/color-tuner/README.md` があれば、色を確定する前にその手順を行う（利用者が希望した場合だけ。プロジェクトへの書き込みは共通原則のとおり了承を得る）。なければ、下の「目で調整する」の進め方で聞く
    - カラーはコントラスト比を数値で明記する（本文 4.5:1 以上は必須。`references/color.md` の計算式で確認し、推定値なら推定と書く）
    - スペーシング・タイプスケールは `references/spacing-layout.md` と `typography.md` の既定スケールをベースに、プロダクトに合わせて調整する。本文は 16px 以上、行高は `references/ja/typesetting.md` に従う（デジタル庁DS の基準）
    - 色は `references/visual/color-theory.md`（OKLCH）、基準値は `references/a11y/wcag.md`（テキスト 4.5:1、非テキスト 3:1）

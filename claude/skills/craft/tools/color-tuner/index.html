@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>配色を選ぶ</title>
+  <link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+  <main style="visibility: hidden">
+    <div class="top"><button id="back">ひとつ戻る</button></div>
+    <section id="asking">
+      <p id="progress"></p>
+      <h1 id="question"></h1>
+      <p class="hint">好きなほう、見やすいほうを押してください。迷ったら「今の色」で大丈夫です。</p>
+      <div id="choices"></div>
+    </section>
+    <section id="done" hidden>
+      <h1>この配色に決まりました</h1>
+      <div id="result"></div>
+      <div class="actions">
+        <button id="copy" class="main">この配色をコピー</button>
+        <button id="again">もう少し細かく直す</button>
+        <button id="restart">最初からやり直す</button>
+      </div>
+      <p id="message" role="status"></p>
+      <textarea id="fallback" rows="8" aria-label="コピーする文章" hidden></textarea>
+    </section>
+  </main>
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>

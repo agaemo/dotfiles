@@ -1,0 +1,34 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #1c1c1c; background: #fff; }
+main { max-width: 1200px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { font-size: 22px; margin: 4px 0; }
+button { font: inherit; padding: 10px 16px; border: 1px solid #777; border-radius: 8px; background: #fff; color: #1c1c1c; cursor: pointer; }
+button:disabled { opacity: .4; cursor: default; }
+button.main { background: #1c1c1c; color: #fff; border-color: #1c1c1c; }
+#progress { margin: 16px 0 0; color: #555; }
+.hint { color: #555; margin: 0 0 16px; }
+#choices, #result { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.choice { display: flex; flex-direction: column; gap: 8px; padding: 8px; text-align: left; }
+.choice:hover, .choice:focus-visible { outline: 3px solid #1c1c1c; }
+.label { font-weight: 700; }
+figure { margin: 0; }
+figcaption { font-weight: 700; margin-bottom: 8px; }
+.view { display: flex; flex-direction: column; gap: 10px; flex: 1; padding: 14px; border-radius: 6px; border: 1px solid #ccc; background: var(--bg); color: var(--text); font-size: 14px; }
+.row { display: flex; gap: 8px; align-items: center; }
+.head { justify-content: space-between; }
+.title { font-size: 18px; font-weight: 700; }
+.text, .muted { display: block; }
+.link { color: var(--primary); text-decoration: underline; }
+.muted { color: var(--muted); font-size: 12px; }
+.list { display: block; background: var(--surface); border-radius: 6px; }
+.item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px; border-bottom: 1px solid var(--border); }
+.item:last-child { border-bottom: 0; }
+.item.hover { background: var(--hover); }
+.badge { background: var(--danger-bg); color: var(--danger); font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 4px; }
+.btn { padding: 6px 12px; border-radius: 6px; border: 1px solid var(--primary); }
+.btn.primary { background: var(--primary); color: var(--on-primary); }
+.btn.outline { background: var(--surface); color: var(--primary); }
+.btn.outline.danger { color: var(--danger); border-color: var(--danger); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+textarea { width: 100%; font-family: ui-monospace, monospace; font-size: 12px; }
