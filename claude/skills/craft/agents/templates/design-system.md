@@ -112,19 +112,22 @@ designer エージェントのフェーズ 2b で `.craft/docs/design-system.md`
 | 名前 | 値 | 用途 |
 |------|-----|------|
 | shadow-sm | `0 1px 2px rgba(0,0,0,0.05)` | 微細な浮き上がり |
-| shadow | `0 4px 6px rgba(0,0,0,0.07)` | カード |
+| shadow | `0 4px 6px rgba(0,0,0,0.07)` | ドロップダウンなど、浮いた要素（カードは余白と面の色で分ける） |
 | shadow-lg | `0 10px 15px rgba(0,0,0,0.1)` | モーダル |
 
 ---
 
 ## コンポーネントインベントリ
 
+<!-- 以下は候補。画面で使うものだけを残し、使わない行は削除する -->
+
 ### 共通（Atoms）
 - [ ] Button（primary / secondary / ghost / danger）
 - [ ] Input（text / password / search）
-- [ ] Badge
+- [ ] Badge（例外の表示に使う場合のみ）
 - [ ] Avatar
-- [ ] Spinner
+- [ ] Spinner（ボタンの送信中など。画面の読み込みは Skeleton）
+- [ ] Skeleton（読み込みに待ちがある場合）
 
 ### 複合（Molecules）
 - [ ] FormField（label + input + error message）

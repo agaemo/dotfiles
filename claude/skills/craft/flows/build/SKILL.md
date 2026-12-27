@@ -440,6 +440,9 @@ ELSE （フロントエンドあり）:
     b. デザインブリーフ・デザインシステムとの差異を確認・修正する
 
 IF Playwright MCP が使えない（未起動・未承認等）:
+  IF 機械検査を実行できた:
+    FALLBACK（最優先）: 出力されたスクリーンショットを Read して、a・b の代わりにする
+      （足りない画面や状態は、URL や `--click` を変えて追加で実行する）。以下の代替は不要
   NOTE: Chrome 拡張は、ウィンドウ幅を変えても表示幅が変わらない。狭い幅は、同一オリジンの `iframe`（幅 390px、
     `position:fixed`）に dev サーバーのページを読み込み、`contentDocument` の `scrollWidth` と `clientWidth`、
     見出しの左端、文字サイズ・コントラストを JS で測る（static の最終確認の代替になる）。
